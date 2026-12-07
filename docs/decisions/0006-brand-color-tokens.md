@@ -59,9 +59,10 @@ Names that describe purpose survive color changes. But most of the palette is th
 - **The palette keeps the Sass names, without a prefix.** `$jungle` becomes `--jungle`.
 - **Role tokens get a `--cl-` prefix** (Caltech Library). The difference in prefix is how you tell the two layers apart: `var(--jungle)` in an app's CSS is a raw brand color, and `var(--cl-footer-bg)` is a role. Role names are generic words like `primary` and `text-color` that other themes and libraries also use, so they need the prefix to avoid clashing on pages we don't fully control, like Springshare's. The palette names are distinctive enough without one.
 - **The palette holds brand colors only.** It starts with the colors from libguine's `_colors.scss`, and more brand colors can be added as they come up (neutrals such as white, black or a gray, for example). `$monza` is in even though libguine uses it only for the danger alert today, because it's the brand red.
-- **Shades made for a role are role tokens, not palette colors.** `$monza-alert` and `$burnt-alert` wait for the alert slice and will become role tokens there.
+- **The `caltech-` prefix is only for iconic Caltech colors.** `--caltech-orange` (PMS 1585) is the one today. Other official colors used only as a base, like PMS 7489 for `--chelsea`, aren't added to the palette.
+- **Shades made for a role are role tokens, not palette colors.** `$monza-alert` and `$burnt-alert` were dropped in the alert slice, since status text is black.
 - **Roles are added as slices reveal them,** not designed up front.
-- **libguine's palette is the source.** The web components in this repository consume the tokens. Their own `--cl-*` colors aren't part of the design system and will switch to the tokens later.
+- **The Caltech brand colors are the source.** The web components in this repository consume the tokens. Their own `--cl-*` colors aren't part of the design system and will switch to the tokens later.
 
 The tokens are published as a static file, `tokens.css`, built into `dist/` and released with the rest of the design system. The variables sit on `:root, :host`. `:root` applies when a site loads the file with `<link>`, and `:host` applies when a web component loads it inside its shadow DOM.
 
@@ -79,9 +80,9 @@ Bad, and accepted:
 - **The palette names don't say what color they are.** Nobody can guess the color of `--mulled` from its name. Role tokens are where readable names belong.
 - **Two naming rules instead of one.** Palette tokens have no prefix, while role tokens use `--cl-`. A palette name seen in an app's CSS also doesn't show that it comes from the design system.
 - **Until role tokens exist, apps use palette names directly.** Each slice should add the roles it finds, so this shrinks over time.
-- **The web components keep their own colors for now,** including a `--cl-teal` (`#008080`) that differs from the brand teal, `--jungle` (`#19747d`). That gets settled when the components switch to the tokens.
+- **The web components keep their own colors for now,** including a `--cl-teal` (`#008080`) that differs from the brand teal, `--jungle` (`#197c71`). That gets settled when the components switch to the tokens.
 
 ## More Information
 
-- Still open, and tracked in the slice: Sass can't run its color functions (`darken()`, `mix()`, `color.adjust()`) on a CSS variable, so some libguine lines can't use the tokens directly yet. Whether role tokens calculate their shades (`color-mix()`) or pick from fixed shades in the palette gets decided in the alert slice.
+- Sass can't run its color functions (`darken()`, `mix()`, `color.adjust()`) on a CSS variable, so some libguine lines can't use the tokens directly. Decided in the alert slice: role tokens use fixed hex shades, not `color-mix()`.
 - The tokens are versioned and released with the rest of the design system, per ADR 0005.

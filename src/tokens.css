@@ -1,10 +1,10 @@
 /*
  * Caltech Library design tokens.
  *
- * Brand palette: the named colors from libguine's scss/common/_colors.scss,
- * keeping their Sass names without a prefix. Role tokens (for example, alert
- * text) will be added in a second layer with a --cl- prefix, drawing on these.
- * The prefix is what tells the two layers apart.
+ * Brand palette: Caltech brand colors and the library colors derived from
+ * them, keeping libguine's Sass names without a prefix. Role tokens (for
+ * example, status backgrounds) are a second layer with a --cl- prefix. The
+ * prefix is what tells the two layers apart.
  *
  * :root applies when a site loads this file with <link>; :host applies when a
  * web component loads it inside its shadow DOM.
@@ -12,20 +12,29 @@
 
 :root,
 :host {
-  --tarawera: #062e47;
-  --jungle: #19747d;
+  /* Brand palette */
+  --tarawera: #003b4c;
+  --jungle: #197c71;
 
   --sherpa: #005851;
   --bazaar: #7b5f5d;
 
   --mulled: #644b78;
-  --chelsea: #4d7b2f;
+  --chelsea: #527939;
 
   --hibiscus: #a02276;
   --jumbo: #727479;
 
+  --caltech-orange: #ff6c0c;
   --burnt: #c75000;
   --granny: #617572;
 
-  --monza: #cf0a2c;
+  --monza: #e41937;
+
+  /* Status messages */
+  --cl-status-text: #000;
+  --cl-status-success-bg: #e3eedc; /* 20% PMS 7489 */
+  --cl-status-info-bg: #ccd8db; /* 20% --tarawera */
+  --cl-status-warning-bg: #ffe2ce; /* 20% --caltech-orange */
+  --cl-status-danger-bg: #fad1d7; /* 20% --monza */
 }
