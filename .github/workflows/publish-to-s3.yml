@@ -4,6 +4,10 @@ name: Publish components to S3
 # the AWS_BUCKET_NAME secret, then invalidates the CloudFront paths for this
 # project so the change is visible.
 #
+# Where it uploads (see ADR 0005):
+#   merge to main or manual run  ->  design-system/dev/
+#   published release            ->  design-system/
+#
 # The bucket is a secret so it is not written down here. public-base-url below
 # is not the bucket: it is where a browser reaches the files, which is public
 # already. The two happen to resemble each other today and need not on the next
@@ -19,6 +23,15 @@ name: Publish components to S3
 # without changing anything.
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "mod.js"
+      - "deno.json"
+      - "deno.lock"
+      - "tools/**"
+      - ".github/workflows/publish-to-s3.yml"
   release:
     types: [published]
   workflow_dispatch:
@@ -29,8 +42,8 @@ on:
         default: true
 
 run-name: >-
-  Publish to S3${{ github.event_name == 'workflow_dispatch' && inputs.dry_run
-  && ' (dry run)' || '' }}
+  Publish to S3 ${{ github.event_name == 'release' && '(release)' || '(dev)' }}${{
+  github.event_name == 'workflow_dispatch' && inputs.dry_run && ' (dry run)' || '' }}
 
 permissions:
   contents: read
@@ -59,8 +72,8 @@ jobs:
           role-to-assume: ${{ secrets.AWS_ROLE_TO_ASSUME_ARN }}
           bucket: ${{ secrets.AWS_BUCKET_NAME }}
           distribution-id: ${{ secrets.AWS_DISTRIBUTION_ID }}
-          prefix: design-system
-          public-base-url: https://media.library.caltech.edu/design-system/
+          prefix: ${{ github.event_name == 'release' && 'design-system' || 'design-system/dev' }}
+          public-base-url: ${{ github.event_name == 'release' && 'https://media.library.caltech.edu/design-system/' || 'https://media.library.caltech.edu/design-system/dev/' }}
           # The bucket requires per-object ACLs. Without this, objects
           # upload successfully and are unreadable.
           acl: public-read
