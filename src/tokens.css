@@ -31,6 +31,10 @@
 
   --monza: #e41937;
 
+  /* Text and links */
+  --cl-text: #333;
+  --cl-link: var(--burnt);
+
   /* Status messages */
   --cl-status-text: #000;
   --cl-status-success-bg: #e3eedc; /* 20% PMS 7489 */
