@@ -22,6 +22,11 @@ for await (const e of Deno.readDir(OUT_DIR)) {
   if (!e.isFile) continue;
   if (e.name.endsWith(".js") || e.name.endsWith(".css")) built.push(e.name);
 }
+
+// Fonts sit in a fonts/ folder, because fonts.css points to them there.
+for await (const e of Deno.readDir(`${OUT_DIR}/fonts`)) {
+  if (e.isFile) built.push(`fonts/${e.name}`);
+}
 built.sort();
 
 if (built.length === 0) {

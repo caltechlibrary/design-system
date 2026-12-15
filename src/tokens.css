@@ -31,6 +31,9 @@
 
   --monza: #e41937;
 
+  /* Fonts */
+  --cl-font-family: "Hind", sans-serif;
+
   /* Text and links */
   --cl-text: #333;
   --cl-link: var(--burnt);

@@ -62,6 +62,7 @@ Names that describe purpose survive color changes. But most of the palette is th
 - **The `caltech-` prefix is only for iconic Caltech colors.** `--caltech-orange` (PMS 1585) is the one today. Other official colors used only as a base, like PMS 7489 for `--chelsea`, aren't added to the palette.
 - **Shades made for a role are role tokens, not palette colors.** `$monza-alert` and `$burnt-alert` were dropped in the alert slice, since status text is black.
 - **A role can point at a palette color.** `--cl-link` is `var(--burnt)`, so links and Archives orange stay the same color, and links can move to another color later without changing `--burnt`. Decided in the text and link slice, when `--burnt` was darkened to `#bd4b00` (5.04:1 on white) to serve as the link color.
+- **`--cl-font-family` is the font role token,** set to `"Hind", sans-serif`. Decided in the font slice. Hind is self-hosted: the font files and `fonts.css` are built and released with the design system, so each folder has its own matching copy. `fonts.css` is a separate file from `tokens.css`, because `@font-face` only works in the page, not in a web component's shadow DOM.
 - **Roles are added as slices reveal them,** not designed up front.
 - **The Caltech brand colors are the source.** The web components in this repository consume the tokens. Their own `--cl-*` colors aren't part of the design system and will switch to the tokens later.
 
