@@ -1,0 +1,47 @@
+/*
+ * Caltech Library fonts: Hind, self-hosted.
+ *
+ * Load this file with <link> in the page, not inside a web component.
+ * @font-face only works in the document, not in a shadow root.
+ * Use the font with var(--cl-font-family) from tokens.css.
+ */
+
+@font-face {
+  font-family: "Hind";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("fonts/hind-300.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Hind";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/hind-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Hind";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/hind-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Hind";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/hind-600.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Hind";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/hind-700.woff2") format("woff2");
+}

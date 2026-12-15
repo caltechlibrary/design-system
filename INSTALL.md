@@ -36,6 +36,7 @@ Put these in the page `<head>`. Change the folder to match your track.
 
 ```html
 <link rel="stylesheet" href="https://media.library.caltech.edu/design-system/v1.0/tokens.css">
+<link rel="stylesheet" href="https://media.library.caltech.edu/design-system/v1.0/fonts.css">
 <script type="module" src="https://media.library.caltech.edu/design-system/v1.0/design-system.js"></script>
 ```
 
@@ -43,6 +44,7 @@ Put these in the page `<head>`. Change the folder to match your track.
 
 ```html
 <link rel="stylesheet" href="https://media.library.caltech.edu/design-system/tokens.css">
+<link rel="stylesheet" href="https://media.library.caltech.edu/design-system/fonts.css">
 <script type="module" src="https://media.library.caltech.edu/design-system/design-system.js"></script>
 ```
 
@@ -50,6 +52,7 @@ Put these in the page `<head>`. Change the folder to match your track.
 
 ```html
 <link rel="stylesheet" href="https://media.library.caltech.edu/design-system/dev/tokens.css">
+<link rel="stylesheet" href="https://media.library.caltech.edu/design-system/dev/fonts.css">
 <script type="module" src="https://media.library.caltech.edu/design-system/dev/design-system.js"></script>
 ```
 
@@ -58,6 +61,8 @@ Put these in the page `<head>`. Change the folder to match your track.
 | File | What it is |
 |---|---|
 | `tokens.css` | Colors as CSS variables: brand palette and `--cl-` role tokens |
+| `fonts.css` | The Hind font, self-hosted. Use it with `var(--cl-font-family)` |
+| `fonts/` | The font files and their license, `OFL.txt`. `fonts.css` loads them |
 | `design-system.js` | All web components in one file |
 | `footer-global.js` | Just `<footer-global>` |
 | `footer-global-lite.js` | Just `<footer-global-lite>` |
