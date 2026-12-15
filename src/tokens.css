@@ -38,6 +38,13 @@
   --cl-text: #333;
   --cl-link: var(--burnt);
 
+  /* Grays */
+  --cl-bg-dark: #333;
+  --cl-text-muted: #555;
+  --cl-border-input: var(--jumbo); /* Cool Gray 9 */
+  --cl-border: #c8c8c8; /* Cool Gray 3 */
+  --cl-bg-subtle: #f4f4f4; /* 20% Cool Gray 3 */
+
   /* Status messages */
   --cl-status-text: #000;
   --cl-status-success-bg: #e3eedc; /* 20% PMS 7489 */
