@@ -37,6 +37,7 @@ Put these in the page `<head>`. Change the folder to match your track.
 ```html
 <link rel="stylesheet" href="https://media.library.caltech.edu/design-system/v1.0/tokens.css">
 <link rel="stylesheet" href="https://media.library.caltech.edu/design-system/v1.0/fonts.css">
+<link rel="stylesheet" href="https://media.library.caltech.edu/design-system/v1.0/base.css">
 <script type="module" src="https://media.library.caltech.edu/design-system/v1.0/design-system.js"></script>
 ```
 
@@ -45,6 +46,7 @@ Put these in the page `<head>`. Change the folder to match your track.
 ```html
 <link rel="stylesheet" href="https://media.library.caltech.edu/design-system/tokens.css">
 <link rel="stylesheet" href="https://media.library.caltech.edu/design-system/fonts.css">
+<link rel="stylesheet" href="https://media.library.caltech.edu/design-system/base.css">
 <script type="module" src="https://media.library.caltech.edu/design-system/design-system.js"></script>
 ```
 
@@ -53,6 +55,7 @@ Put these in the page `<head>`. Change the folder to match your track.
 ```html
 <link rel="stylesheet" href="https://media.library.caltech.edu/design-system/dev/tokens.css">
 <link rel="stylesheet" href="https://media.library.caltech.edu/design-system/dev/fonts.css">
+<link rel="stylesheet" href="https://media.library.caltech.edu/design-system/dev/base.css">
 <script type="module" src="https://media.library.caltech.edu/design-system/dev/design-system.js"></script>
 ```
 
@@ -62,6 +65,7 @@ Put these in the page `<head>`. Change the folder to match your track.
 |---|---|
 | `tokens.css` | Colors as CSS variables: brand palette and `--cl-` role tokens |
 | `fonts.css` | The Hind font, self-hosted. Use it with `var(--cl-font-family)` |
+| `base.css` | Body text, headings and paragraphs set with the tokens. See [Base styles](#base-styles) |
 | `fonts/` | The font files and their license, `OFL.txt`. `fonts.css` loads them |
 | `design-system.js` | All web components in one file |
 | `footer-global.js` | Just `<footer-global>` |
@@ -70,6 +74,19 @@ Put these in the page `<head>`. Change the folder to match your track.
 | `version.js` | The version number, release date and commit |
 
 Load `design-system.js`, or only the component files the site uses. Not both.
+
+## Base styles
+
+`base.css` sets the font, size, weight, line height, color and spacing of body text, headings `h1`–`h6`, paragraphs, `small` and `strong`. Every site loads it, so type matches across the library's sites with no CSS of your own.
+
+Every rule in it has zero specificity, so any rule your site or framework writes wins. Frameworks that style their own classes, like Semantic UI's `.ui.header`, need the same values set in their own settings. Use the tokens:
+
+```css
+.ui.header {
+  font-family: var(--cl-font-family);
+  font-weight: var(--cl-font-weight-heading);
+}
+```
 
 ## Checking your staging site
 
