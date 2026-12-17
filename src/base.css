@@ -1,0 +1,64 @@
+/*
+ * Caltech Library base styles: body text, headings, paragraphs.
+ *
+ * Every site loads it, after tokens.css and fonts.css. Every rule is wrapped in
+ * :where(), so it has zero specificity: any rule a site or framework writes
+ * wins over it.
+ */
+
+:where(body) {
+  font-family: var(--cl-font-family);
+  font-size: var(--cl-font-size-body);
+  font-weight: var(--cl-font-weight-normal);
+  line-height: var(--cl-line-height-body);
+  color: var(--cl-text);
+}
+
+:where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--cl-font-family);
+  font-weight: var(--cl-font-weight-heading);
+  line-height: var(--cl-line-height-heading);
+  color: var(--cl-text);
+}
+
+:where(h1) {
+  font-size: var(--cl-font-size-h1);
+  margin-block: 0 var(--cl-space-md);
+}
+
+:where(h2) {
+  font-size: var(--cl-font-size-h2);
+  margin-block: var(--cl-space-lg) var(--cl-space-md);
+}
+
+:where(h3) {
+  font-size: var(--cl-font-size-h3);
+  margin-block: var(--cl-space-sm) var(--cl-space-md);
+}
+
+:where(h4) {
+  font-size: var(--cl-font-size-h4);
+  margin-block: var(--cl-space-sm);
+}
+
+:where(h5) {
+  font-size: var(--cl-font-size-h5);
+  margin-block: var(--cl-space-sm);
+}
+
+:where(h6) {
+  font-size: var(--cl-font-size-h6);
+  margin-block: var(--cl-space-sm);
+}
+
+:where(p) {
+  margin-block: 0 var(--cl-space-md);
+}
+
+:where(small) {
+  font-size: var(--cl-font-size-small);
+}
+
+:where(b, strong) {
+  font-weight: var(--cl-font-weight-bold);
+}
